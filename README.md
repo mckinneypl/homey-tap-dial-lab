@@ -45,6 +45,17 @@ from one Tap Dial could activate Flows intended for another.
 - Homey account access to the target Homey Pro.
 - Node.js, npm and Homey CLI for source installation.
 
+## Rotating ring reference guide
+
+New to the Tap Dial rotating ring?
+
+The ring provides relative adjustments, not an absolute
+brightness level or physical rotation percentage.
+
+See the [Rotating Ring Reference Guide](ROTATION-GUIDE.md)
+for setup instructions, token explanations, examples,
+multiple-light control and troubleshooting.
+
 ## Flow cards
 
 All three Flow triggers are associated with an individual
