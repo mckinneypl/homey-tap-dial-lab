@@ -1,84 +1,159 @@
-# Tap Dial Lab for Homey Pro — v0.5.2
+# Tap Dial Lab for Homey Pro — v0.6.0
 
-Experimental community source release for the Philips Hue Tap Dial, Zigbee
-model RDM002. Independent software, not an official Philips Hue, Signify,
-or Athom app, and not a Homey App Store release.
+Experimental community application for the Philips Hue Tap Dial,
+Zigbee model RDM002.
+
+Independent software, not an official Philips Hue, Signify
+or Athom application.
+
+## What's new in v0.6.0
+
+- Independent support for multiple Tap Dial devices.
+- Device-specific button, rotation and brightness Flow triggers.
+- Removed application-wide triggers.
+- Removed diagnostic Flow cards.
+- Preserved proportional dimming with 50% gain.
+- Existing device pairing is retained during normal upgrades.
+
+## Important upgrade information
+
+Version 0.6.0 replaces application-level Flow triggers with
+device-specific triggers.
+
+Existing Flows created with v0.5.2 or earlier must have their
+old Tap Dial WHEN cards replaced.
+
+1. Open the existing Flow.
+2. Remove the old Tap Dial WHEN card.
+3. Select the Tap Dial using its assigned device name.
+4. Select the appropriate new device-specific trigger.
+5. Reconfigure the button, action or direction as applicable.
+6. Reconnect any Flow tokens used by subsequent actions.
+7. Save and test the Flow.
+
+Do not delete or re-pair a working Tap Dial simply to update
+the application.
+
+The old application-wide cards were removed because events
+from one Tap Dial could activate Flows intended for another.
 
 ## Requirements
 
-- Zigbee-capable Homey Pro, software >=12.0.0 as declared in the manifest.
-- RDM002 remote paired directly to Homey, rather than to a Hue Bridge.
-- Node.js, npm and an installed Homey CLI on your development computer.
+- Zigbee-capable Homey Pro with software >=12.0.0.
+- Philips Hue Tap Dial, model RDM002.
+- Remote paired directly to Homey rather than a Hue Bridge.
 - Homey account access to the target Homey Pro.
+- Node.js, npm and Homey CLI for source installation.
 
 ## Flow cards
 
-- **A Tap Dial button action was recognized:** choose Button 1–4 and
-  Single, Double, Triple, Quadruple, Hold or Long Release.
-  Tokens: Button number, Recognized action and Press count.
-- **Tap Dial ring requests a brightness adjustment:** provides a signed
-  relative dim adjustment (-1 to +1), with the existing 50% gain.
-- Raw Zigbee and decoded button/rotation diagnostic cards remain available
-  for troubleshooting.
+All three Flow triggers are associated with an individual
+Tap Dial device.
 
-The app does not automatically bind lights or fans. Your Flows control
-what happens. The ring token is a relative change, not an absolute brightness.
+### Button recognized action
 
-## Install
+Select Button 1, 2, 3 or 4.
 
-Extract the source ZIP into an empty directory. Open a terminal in that
-directory and run:
+Supported actions:
 
-```bash
-npm test
-homey app validate
-homey app install
-```
+- Single
+- Double
+- Triple
+- Quadruple
+- Hold
+- Long Release
 
-This version declares no npm dependencies; no dependency installation is
-required. The Homey CLI must already be installed and authenticated.
-Select the intended Homey Pro if prompted. For temporary development,
-use `homey app run` instead of `homey app install`.
+Available tokens:
 
-For a new device, select the Tap Dial Lab driver when adding a device in
-Homey. Follow Homey's pairing guidance and the manufacturer's reset
-instructions if moving from another Zigbee network.
+- Button number
+- Recognized action
+- Press count
 
-For an existing lab device, keep app ID `com.percy.tapdial.lab` and driver ID
-`tap-dial`. Do not delete or re-pair a working device just to update the app.
+### Rotation direction decoded
 
-## Example Flows
+Select Clockwise or Counterclockwise.
 
-- Button: choose Button 3 / Hold on the combined button card, then connect
-  an action such as toggling a light.
-- Ring: pass **Relative dim adjustment (-1 to +1)** to a light action that
-  accepts signed relative changes. Do not use it as an absolute dim level.
+Available tokens include direction, raw step size,
+signed step, transition time, brightness delta,
+ZCL sequence and raw frame.
 
-The six old individual button-action cards were removed before this release.
-Flows using them must be changed manually to the combined card.
+### Ring requests a brightness adjustment
+
+Provides a signed relative brightness adjustment
+between -1 and +1, using the existing 50% gain.
+
+Additional tokens include percentage adjustment,
+raw step, direction and ZCL sequence.
+
+The relative adjustment is not an absolute brightness level.
+
+## Multiple Tap Dial devices
+
+Each paired Tap Dial can have its own name and Flows.
+
+For example:
+
+- White Tap Dial: living room lighting.
+- Black Tap Dial: bedroom lighting.
+
+Select the appropriate named device when creating a Flow.
+Events from one device do not activate device-specific
+Flow cards assigned to the other device.
+
+The application does not automatically bind lights or fans.
+Homey Flows determine the actions performed.
+
+## Install from source
+
+Download and extract the GitHub source ZIP into an
+empty directory.
+
+Open a terminal in the extracted directory and run:
+
+    npm test
+    homey app validate --level publish
+    homey app install
+
+The Homey CLI must already be installed and authenticated.
+
+This application declares no npm dependencies.
+
+If installation reports "Missing File", try clearing
+the generated .homeybuild directory before retrying:
+
+    rm -rf .homeybuild
+    homey app install
+
+## Developer Test installation
+
+The application may also be distributed using the
+Homey Developer Test installation page.
+
+This is an experimental community application and
+not a certified public App Store release.
 
 ## Verification and limitations
 
-- All 24 automated tests passed. The author's Homey installation also passed
-  publish-level validation.
-- Reported physical checks include Button 3 Hold and clockwise/counterclockwise
-  dimming. Buttons 1, 2 and 4 remain provisionally decoded; tests do not
-  establish physical verification of every button/gesture combination.
-- Single presses wait for a recognition window to distinguish multiple presses.
+- Multiple-device isolation was physically confirmed
+  during v0.6.0 development.
+- Single presses wait for the recognition window.
 - Hold and Long Release are separate actions.
 - No battery capability is declared.
-- Diagnostic cards can generate many events; they are not needed for normal use.
-- The device initialization message still says v0.5.1; manifest/package
-  versions are v0.5.2. That cosmetic discrepancy is retained to avoid code changes.
+- Not every physical button and gesture combination
+  has been independently verified.
+- Internal diagnostic logging remains available.
+- Raw diagnostic Flow cards have been removed.
 
-Test every gesture you intend to use, verify double presses suppress the
-single action, and verify rotation direction with your chosen light action.
+Test each gesture and rotation direction you intend to use.
 
 ## License and maintenance
 
-MIT License, copyright 2026 Percy McKinney. See LICENSE.
-Shared as-is, with no guaranteed maintenance, support or response time.
+MIT License, copyright 2026 Percy McKinney.
+
+Shared as-is, with no guaranteed maintenance,
+support or response time.
+
 Community forks and volunteer maintainers are welcome.
 
-Community packaging changes only README, LICENSE and ignore rules.
-Device code, Flow IDs, gain and behavior remain unchanged.
+Source repository:
+https://github.com/mckinneypl/homey-tap-dial-lab

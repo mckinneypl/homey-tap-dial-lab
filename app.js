@@ -1,11 +1,23 @@
 'use strict';
+
 const Homey = require('homey');
+
 module.exports = class TapDialLabApp extends Homey.App {
   async onInit() {
-    // App-level Flow trigger dropdowns require a run listener to filter by button.
-    this.homey.flow.getTriggerCard('button_recognized')
-      .registerRunListener(async (args, state) =>
-        String(args.button) === String(state.button) && args.action === state.action);
-    this.log('Tap Dial Lab v0.5.2 started: combined button Flow trigger, proportional dimming retained.');
+    const buttonFilter = async (args, state) =>
+      String(args.button) === String(state.button)
+      && args.action === state.action;
+
+    const directionFilter = async (args, state) =>
+      args.direction === state.direction;
+
+    // New device-specific cards.
+    this.homey.flow.getDeviceTriggerCard('button_recognized_device')
+      .registerRunListener(buttonFilter);
+
+    this.homey.flow.getDeviceTriggerCard('rotation_decoded_device')
+      .registerRunListener(directionFilter);
+
+    this.log('Tap Dial Lab v0.6.0 started: device-specific Flow triggers.');
   }
 };

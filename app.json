@@ -1,13 +1,13 @@
 {
   "id": "com.percy.tapdial.lab",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "sdk": 3,
   "compatibility": ">=12.0.0",
   "name": {
     "en": "Tap Dial Lab"
   },
   "description": {
-    "en": "Local RDM002 proportional dimming and a single configurable button recognition Flow trigger."
+    "en": "Device-specific RDM002 button recognition and proportional dimming for Homey Pro."
   },
   "category": [
     "tools"
@@ -61,119 +61,16 @@
   "flow": {
     "triggers": [
       {
-        "id": "raw_frame",
-        "title": {
-          "en": "A raw Tap Dial Zigbee frame arrived"
-        },
-        "tokens": [
-          {
-            "name": "cluster",
-            "type": "number",
-            "title": {
-              "en": "Cluster (decimal)"
-            }
-          },
-          {
-            "name": "endpoint",
-            "type": "number",
-            "title": {
-              "en": "Endpoint"
-            }
-          },
-          {
-            "name": "hex",
-            "type": "string",
-            "title": {
-              "en": "Raw frame (hex)"
-            }
-          },
-          {
-            "name": "meta",
-            "type": "string",
-            "title": {
-              "en": "Metadata"
-            }
-          }
-        ]
-      },
-      {
-        "id": "rotation_raw",
-        "title": {
-          "en": "A raw Tap Dial level-control frame arrived"
-        },
-        "tokens": [
-          {
-            "name": "hex",
-            "type": "string",
-            "title": {
-              "en": "Raw level-control frame (hex)"
-            }
-          },
-          {
-            "name": "cluster",
-            "type": "number",
-            "title": {
-              "en": "Cluster"
-            }
-          }
-        ]
-      },
-      {
-        "id": "button_raw",
-        "title": {
-          "en": "A Tap Dial button diagnostic frame arrived"
-        },
-        "tokens": [
-          {
-            "name": "sequence",
-            "type": "number",
-            "title": {
-              "en": "ZCL sequence"
-            }
-          },
-          {
-            "name": "candidate_action",
-            "type": "string",
-            "title": {
-              "en": "Candidate action (unverified)"
-            }
-          },
-          {
-            "name": "candidate_code",
-            "type": "number",
-            "title": {
-              "en": "Candidate event code"
-            }
-          },
-          {
-            "name": "candidate_detail",
-            "type": "number",
-            "title": {
-              "en": "Candidate detail"
-            }
-          },
-          {
-            "name": "elapsed_ms",
-            "type": "number",
-            "title": {
-              "en": "Time since prior button frame (ms)"
-            }
-          },
-          {
-            "name": "hex",
-            "type": "string",
-            "title": {
-              "en": "Full frame hex"
-            }
-          }
-        ]
-      },
-      {
-        "id": "button_recognized",
+        "id": "button_recognized_device",
         "title": {
           "en": "A Tap Dial button action was recognized"
         },
         "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=tap-dial"
+          },
           {
             "name": "button",
             "type": "dropdown",
@@ -281,11 +178,16 @@
         }
       },
       {
-        "id": "rotation_decoded",
+        "id": "rotation_decoded_device",
         "title": {
           "en": "A Tap Dial proportional rotation was decoded"
         },
         "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=tap-dial"
+          },
           {
             "name": "direction",
             "type": "dropdown",
@@ -371,7 +273,7 @@
         }
       },
       {
-        "id": "rotation_brightness",
+        "id": "rotation_brightness_device",
         "title": {
           "en": "Tap Dial ring requests a brightness adjustment"
         },
@@ -410,6 +312,13 @@
             "title": {
               "en": "ZCL sequence"
             }
+          }
+        ],
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=tap-dial"
           }
         ]
       }

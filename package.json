@@ -1,8 +1,8 @@
 {
   "name": "homey-tap-dial-lab",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "private": true,
-  "description": "Local Zigbee RDM002 raw frame capture for Homey Pro",
+  "description": "Device-specific Philips Hue Tap Dial support for Homey Pro",
   "main": "app.js",
   "scripts": {
     "test": "node --test test/*.test.js"
